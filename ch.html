@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter Reader - LimoNovel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    .chapter-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .chapter-header h1 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .chapter-meta {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .chapter-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chapter-content {
+      padding: 40px;
+      line-height: 1.8;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .chapter-content p {
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: #f8f9fa;
+      border-top: 1px solid #e0e0e0;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-back {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-back:hover {
+      background: #5a6268;
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        border-radius: 0;
+      }
+
+      .chapter-header h1 {
+        font-size: 22px;
+      }
+
+      .chapter-content {
+        padding: 20px;
+        font-size: 16px;
+      }
+
+      .chapter-nav {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+
+      .chapter-meta {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="chapterTitle" class="chapter-header">
+      <h1>Loading...</h1>
+    </div>
+
+    <div id="chapterContent" class="chapter-content">
+      <p style="text-align:center;">Memuat chapter...</p>
+    </div>
+
+    <div id="chapterNav" class="chapter-nav">
+      <button id="btnPrev" class="btn btn-primary">
+        <i class="fas fa-chevron-left"></i> Previous
+      </button>
+      <button id="btnBack" class="btn btn-back">
+        <i class="fas fa-arrow-left"></i> Daftar Chapter
+      </button>
+      <button id="btnNext" class="btn btn-primary">
+        Next <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Library untuk membaca DOCX -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  
+  <!-- Main script menggunakan CH.js yang baru -->
+  <script src="CH.js"></script>
+</body>
+</html>
